@@ -2,6 +2,7 @@ package com.altf4.tetriswebview_kt
 
 import android.annotation.SuppressLint
 import android.view.ViewGroup
+import android.webkit.WebSettings
 import android.webkit.WebView
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +36,7 @@ fun TetrisWebView(url: String, modifier: Modifier = Modifier) {
             settings.apply {
                 javaScriptEnabled = true
                 domStorageEnabled = true
+                cacheMode = WebSettings.LOAD_CACHE_ELSE_NETWORK
             }
             loadUrl(url)
         }
